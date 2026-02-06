@@ -1,0 +1,20 @@
+--
+-- Perl Weekly Challenge 359
+-- Task 2
+-- See <https://perlweeklychallenge.org/blog/perl-weekly-challenge-359>
+--
+
+CREATE SCHEMA IF NOT EXISTS pwc359;
+
+CREATE OR REPLACE FUNCTION
+pwc359.task2_plperl( text )
+RETURNS text
+AS $CODE$
+
+   my ( $string ) = @_;
+
+   $string =~ s/ (.) \1 //gx;
+   return $string;
+   
+$CODE$
+LANGUAGE plperl;
